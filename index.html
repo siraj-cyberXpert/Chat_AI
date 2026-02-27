@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Modern AI ChatBot</title>
+
+<style>
+
+body{
+margin:0;
+background:#0f172a;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* Chat Container */
+
+.chat-box{
+width:600px;
+height:600px;
+background:#020617;
+border-radius:20px;
+padding:20px;
+color:white;
+display:flex;
+flex-direction:column;
+}
+
+/* Header */
+
+.header{
+font-size:22px;
+margin-bottom:20px;
+}
+
+/* Chat Area */
+
+#chat{
+flex:1;
+overflow-y:auto;
+border:1px solid #334155;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+/* Input Area */
+
+.input-area{
+display:flex;
+gap:10px;
+}
+
+input{
+flex:1;
+padding:12px;
+border-radius:10px;
+border:none;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-box">
+
+<div class="header">
+🤖 AI Chat Assistant
+</div>
+
+<div id="chat"></div>
+
+<div class="input-area">
+<input id="userInput" placeholder="Ask something...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+/* Simple Smart Response */
+
+function botReply(msg){
+
+msg = msg.toLowerCase();
+
+if(msg.includes("hello") || msg.includes("hi")){
+return "Hello 😎 How can I help you?";
+}
+
+if(msg.includes("name")){
+return "I am your AI Chat Assistant 🤖";
+}
+
+if(msg.includes("help")){
+return "Ask me anything about coding or technology.";
+}
+
+return "I am learning more... Try another question.";
+}
+
+/* Send Message */
+
+function sendMessage(){
+
+let input=document.getElementById("userInput");
+let chat=document.getElementById("chat");
+
+let msg=input.value;
+if(msg==="") return;
+
+chat.innerHTML+=`👤 You: ${msg}<br>`;
+
+let reply=botReply(msg);
+
+setTimeout(()=>{
+chat.innerHTML+=`🤖 Bot: ${reply}<br>`;
+chat.scrollTop=chat.scrollHeight;
+},500);
+
+input.value="";
+
+}
+
+</script>
+
+</body>
+</html>
